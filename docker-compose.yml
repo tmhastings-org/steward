@@ -1,0 +1,12 @@
+# Minimal private deployment. Put this behind Cloudflare Tunnel/Access,
+# Tailscale, or your own auth proxy — NEVER expose port 5000 directly to
+# the internet; there is no authentication at this layer.
+services:
+  steward:
+    build: .
+    # Or, once images are published: ghcr.io/tmhastings-org/steward:latest
+    volumes:
+      - ${LEDGER_DIR:-./ledger}:/data
+    ports:
+      - "127.0.0.1:5000:5000"
+    restart: unless-stopped

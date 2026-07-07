@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+.DS_Store
+
+# Belt and suspenders: ledger data must never land in this public repo.
+# Your real ledger lives in its own PRIVATE repository.
+/ledger/
+*.local.beancount

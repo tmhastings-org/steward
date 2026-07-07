@@ -1,0 +1,26 @@
+;; Steward ledger — main entry point
+;;
+;; THIS FILE AND EVERYTHING IT INCLUDES IS YOUR ORGANIZATION'S PRIVATE
+;; FINANCIAL DATA.  It belongs in a PRIVATE git repository, never in the
+;; public Steward code repo.
+;;
+;; Validate any time with:  bean-check main.beancount
+;; Browse with:             fava main.beancount
+
+option "title" "Example Foundation"
+option "operating_currency" "USD"
+
+;; Steward schema enforcement — transactions missing fund/function/donor/region
+;; tags are validation errors, not silent gaps in next year's Form 990.
+plugin "steward.plugins.require_tags" "{
+    'region_required_prefixes': ['Expenses:International'],
+}"
+
+;; ---------------------------------------------------------------------------
+;; Funds (net asset classes).  Declare one per restricted grant/purpose.
+;; Postings tagged fund: "unrestricted" need no declaration.
+;; ---------------------------------------------------------------------------
+2026-01-01 custom "steward-fund" "uk-grant-2026" "restricted"
+
+include "accounts.beancount"
+include "ledger/2026.beancount"

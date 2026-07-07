@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "steward-nonprofit"
+version = "0.1.0"
+description = "Open-source financial tracking and compliance for small US nonprofits — fund accounting, 990-ready reports, board dashboards. Public code, private data."
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.11"
+authors = [{ name = "tmhastings-org contributors" }]
+keywords = ["nonprofit", "accounting", "beancount", "fund-accounting", "501c3", "form-990"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+
+dependencies = [
+    "beancount>=3.1",
+    "fava>=1.30",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/tmhastings-org/steward"
+Issues = "https://github.com/tmhastings-org/steward/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/steward"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
