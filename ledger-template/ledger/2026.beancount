@@ -1,0 +1,57 @@
+;; 2026 transactions — EXAMPLE ENTRIES demonstrating every tagging pattern.
+;; All names, amounts, dates, and structures are fictional.
+;; Delete these and replace with your organization's real activity.
+
+;; ---------------------------------------------------------------------------
+;; 1. Grant installment received in a foreign currency, converted to USD on
+;;    receipt.  Record at the USD your bank actually delivered (the wire
+;;    advice is the source document — attach it).  The @ price captures the
+;;    effective rate.
+;; ---------------------------------------------------------------------------
+2026-05-14 * "Example Trust" "Grant installment 2 of 3 — wire ref 20260514-001"
+  document: "receipts/2026-05-14-wire-advice.pdf"
+  Assets:Bank:Checking                       98100.00 USD
+  Income:Grants:Institutional               -90000.00 EUR @ 1.09 USD
+    fund: "example-grant"
+    donor: "example-trust"
+
+;; ---------------------------------------------------------------------------
+;; 2. Individual donation — donor id drives Schedule B and the public
+;;    support test's per-donor 2% cap.
+;; ---------------------------------------------------------------------------
+2026-05-20 * "Online donation" "Stripe payout batch 2026-05-20"
+  Assets:Bank:Checking                          97.10 USD
+  Expenses:Banking                               2.90 USD
+    function: "fundraising"
+    fund: "unrestricted"
+  Income:Contributions:Individuals            -100.00 USD
+    fund: "unrestricted"
+    donor: "smith-jane"
+
+;; ---------------------------------------------------------------------------
+;; 3. Payroll journal — imported from the payroll provider's report export.
+;;    Staff salary split across functions per documented allocation basis.
+;; ---------------------------------------------------------------------------
+2026-05-31 * "Payroll provider" "May payroll — 1 employee"
+  fund: "example-grant"
+  Expenses:Personnel:Salaries                 3900.00 USD
+    function: "program"
+  Expenses:Personnel:Salaries                 1300.00 USD
+    function: "mgmt-general"
+  Expenses:Personnel:PayrollTaxes              425.00 USD
+    function: "mgmt-general"
+  Assets:Bank:Checking                       -5625.00 USD
+
+;; ---------------------------------------------------------------------------
+;; 4. Foreign contractor payment — region tag feeds 990 Schedule F Part I.
+;; ---------------------------------------------------------------------------
+2026-05-22 * "Contract developer" "Invoice #2026-05 via Wise, ref W-10231"
+  document: "receipts/2026-05-22-contractor-invoice.pdf"
+  Expenses:International:Contractors          2400.00 USD
+    function: "program"
+    fund: "example-grant"
+    region: "europe"
+  Expenses:Banking                              14.75 USD
+    function: "mgmt-general"
+    fund: "example-grant"
+  Assets:Bank:Checking                       -2414.75 USD

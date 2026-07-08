@@ -1,0 +1,49 @@
+;; Chart of accounts — nonprofit-shaped.
+;;
+;; Natural expense class = the account.  Functional class (program /
+;; mgmt-general / fundraising) = metadata, enforced by the plugin.
+;; That separation is what makes the Statement of Functional Expenses
+;; (Form 990 Part IX) a report instead of a year-end project.
+
+;; --- Assets ---------------------------------------------------------------
+2026-01-01 open Assets:Bank:Checking                    USD
+2026-01-01 open Assets:Bank:Savings                     USD
+;; Multi-year unconditional pledges live here until installments arrive.
+;; Foreign-currency pledges are remeasured at period close (no currency
+;; constraint — pledges may be denominated in any currency).
+2026-01-01 open Assets:Receivables:Pledges
+
+;; --- Liabilities ------------------------------------------------------------
+2026-01-01 open Liabilities:CreditCard                  USD
+2026-01-01 open Liabilities:PayrollClearing             USD
+
+;; --- Equity -----------------------------------------------------------------
+2026-01-01 open Equity:Opening-Balances                 USD
+;; Staging counterpart for imported-but-uncategorized transactions.
+;; This account holding a zero balance = the import inbox is empty.
+2026-01-01 open Equity:Uncategorized
+
+;; --- Income -----------------------------------------------------------------
+;; Contribution accounts require donor: metadata (Schedule B, public support).
+2026-01-01 open Income:Contributions:Individuals        USD
+2026-01-01 open Income:Grants:Institutional
+2026-01-01 open Income:Program                          USD
+2026-01-01 open Income:Interest                         USD
+;; Unrealized/realized FX on foreign-currency receivables and payments.
+2026-01-01 open Income:FX                               USD
+
+;; --- Expenses ---------------------------------------------------------------
+2026-01-01 open Expenses:Personnel:Salaries             USD
+2026-01-01 open Expenses:Personnel:PayrollTaxes         USD
+2026-01-01 open Expenses:Personnel:Benefits             USD
+;; Foreign-party accounts require region: metadata (990 Schedule F).
+2026-01-01 open Expenses:International:Contractors      USD
+2026-01-01 open Expenses:Professional:Accounting        USD
+2026-01-01 open Expenses:Professional:Legal             USD
+2026-01-01 open Expenses:Professional:Payroll           USD
+2026-01-01 open Expenses:Insurance                      USD
+2026-01-01 open Expenses:Technology                     USD
+2026-01-01 open Expenses:Banking                        USD
+2026-01-01 open Expenses:Travel                         USD
+2026-01-01 open Expenses:Office                         USD
+2026-01-01 open Expenses:FX                             USD
