@@ -18,6 +18,9 @@
 
 ;; --- Equity -----------------------------------------------------------------
 2026-01-01 open Equity:Opening-Balances                 USD
+;; Staging counterpart for imported-but-uncategorized transactions.
+;; This account holding a zero balance = the import inbox is empty.
+2026-01-01 open Equity:Uncategorized
 
 ;; --- Income -----------------------------------------------------------------
 ;; Contribution accounts require donor: metadata (Schedule B, public support).

@@ -7,7 +7,12 @@ dist/
 *.egg-info/
 .DS_Store
 
-# Belt and suspenders: ledger data must never land in this public repo.
-# Your real ledger lives in its own PRIVATE repository.
+# Belt and suspenders: ledger data and credentials must never land in this
+# public repo. Your real ledger lives in its own PRIVATE repository, and
+# credentials live in ~/.config/steward/config.toml (never in ANY repo).
 /ledger/
 *.local.beancount
+staging.beancount
+config.toml
+*.env
+.env*

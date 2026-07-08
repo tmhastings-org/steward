@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "steward-nonprofit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Open-source financial tracking and compliance for small US nonprofits — fund accounting, 990-ready reports, board dashboards. Public code, private data."
 readme = "README.md"
 license = "AGPL-3.0-or-later"
@@ -27,7 +27,11 @@ dependencies = [
     "fava>=1.30",
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
+    "httpx>=0.27",
 ]
+
+[project.scripts]
+steward = "steward.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
