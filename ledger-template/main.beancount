@@ -20,7 +20,7 @@ plugin "steward.plugins.require_tags" "{
 ;; Funds (net asset classes).  Declare one per restricted grant/purpose.
 ;; Postings tagged fund: "unrestricted" need no declaration.
 ;; ---------------------------------------------------------------------------
-2026-01-01 custom "steward-fund" "uk-grant-2026" "restricted"
+2026-01-01 custom "steward-fund" "example-grant" "restricted"
 
 include "accounts.beancount"
 include "ledger/2026.beancount"

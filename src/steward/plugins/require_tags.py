@@ -29,7 +29,7 @@ Metadata may live on the posting or, as a fallback, on the transaction.
 
 Funds are declared in the ledger::
 
-    2026-01-01 custom "steward-fund" "uk-grant-2026" "restricted"
+    2026-01-01 custom "steward-fund" "example-grant" "restricted"
     2026-01-01 custom "steward-fund" "general" "unrestricted"
 
 Configuration (all keys optional) is a Python-literal dict::

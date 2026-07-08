@@ -83,7 +83,7 @@ Steward enforces its tagging schema with a Beancount plugin — transactions tha
 | Metadata | Required on | Values |
 |---|---|---|
 | `function` | every Expenses posting | `program`, `mgmt-general`, `fundraising` |
-| `fund` | every Income/Expenses posting | `unrestricted` or a declared fund id (e.g. `uk-grant-2026`) |
+| `fund` | every Income/Expenses posting | `unrestricted` or a declared fund id (e.g. `example-grant`) |
 | `region` | foreign-party postings | Form 990 Schedule F region slug (e.g. `east-asia-pacific`) |
 | `donor` | contribution income | donor id — drives Schedule B and public support computation |
 

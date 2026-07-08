@@ -11,8 +11,14 @@ dist/
 # public repo. Your real ledger lives in its own PRIVATE repository, and
 # credentials live in ~/.config/steward/config.toml (never in ANY repo).
 /ledger/
-*.local.beancount
 staging.beancount
 config.toml
 *.env
 .env*
+# Bank exports downloaded for the CSV fallback importer must never be tracked.
+*.csv
+*.ofx
+*.qfx
+# No real ledger file is ever trackable here; only the synthetic template is.
+*.beancount
+!ledger-template/**/*.beancount

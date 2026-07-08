@@ -29,7 +29,7 @@ Required on every `Expenses:` and `Income:` posting. Either `unrestricted` or
 a fund declared in the ledger:
 
 ```beancount
-2026-01-01 custom "steward-fund" "uk-grant-2026" "restricted"
+2026-01-01 custom "steward-fund" "example-grant" "restricted"
 ```
 
 Fund reporting follows the fund-metadata model (as used by Software Freedom

@@ -8,7 +8,7 @@ plugin "steward.plugins.require_tags" "{
     'region_required_prefixes': ['Expenses:International'],
 }"
 
-2026-01-01 custom "steward-fund" "uk-grant-2026" "restricted"
+2026-01-01 custom "steward-fund" "example-grant" "restricted"
 
 2026-01-01 open Assets:Bank:Checking            USD
 2026-01-01 open Income:Contributions:Individuals USD
@@ -94,7 +94,7 @@ def test_declared_restricted_fund_passes():
 2026-02-01 * "Cloud hosting" "Program infrastructure"
   Expenses:Office        50.00 USD
     function: "program"
-    fund: "uk-grant-2026"
+    fund: "example-grant"
   Assets:Bank:Checking  -50.00 USD
 """)
     assert errors == []
@@ -123,10 +123,10 @@ def test_contribution_with_donor_passes():
 
 def test_foreign_expense_without_region_fails():
     errors = load("""
-2026-02-01 * "CTO invoice #12"
+2026-02-01 * "Contract developer invoice #12"
   Expenses:International:Contractors  5000.00 USD
     function: "program"
-    fund: "uk-grant-2026"
+    fund: "example-grant"
   Assets:Bank:Checking               -5000.00 USD
 """)
     assert any("'region'" in e.message for e in errors)
@@ -134,10 +134,10 @@ def test_foreign_expense_without_region_fails():
 
 def test_foreign_expense_with_region_passes():
     errors = load("""
-2026-02-01 * "CTO invoice #12"
+2026-02-01 * "Contract developer invoice #12"
   Expenses:International:Contractors  5000.00 USD
     function: "program"
-    fund: "uk-grant-2026"
+    fund: "example-grant"
     region: "east-asia-pacific"
   Assets:Bank:Checking               -5000.00 USD
 """)

@@ -9,8 +9,9 @@
 2026-01-01 open Assets:Bank:Checking                    USD
 2026-01-01 open Assets:Bank:Savings                     USD
 ;; Multi-year unconditional pledges live here until installments arrive.
-;; Foreign-currency pledges (e.g. GBP) are remeasured at period close.
-2026-01-01 open Assets:Receivables:Pledges              USD,GBP
+;; Foreign-currency pledges are remeasured at period close (no currency
+;; constraint — pledges may be denominated in any currency).
+2026-01-01 open Assets:Receivables:Pledges
 
 ;; --- Liabilities ------------------------------------------------------------
 2026-01-01 open Liabilities:CreditCard                  USD
@@ -25,7 +26,7 @@
 ;; --- Income -----------------------------------------------------------------
 ;; Contribution accounts require donor: metadata (Schedule B, public support).
 2026-01-01 open Income:Contributions:Individuals        USD
-2026-01-01 open Income:Grants:Institutional             USD,GBP
+2026-01-01 open Income:Grants:Institutional
 2026-01-01 open Income:Program                          USD
 2026-01-01 open Income:Interest                         USD
 ;; Unrealized/realized FX on foreign-currency receivables and payments.

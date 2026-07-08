@@ -6,7 +6,8 @@ services:
     build: .
     # Or, once images are published: ghcr.io/tmhastings-org/steward:latest
     volumes:
-      - ${LEDGER_DIR:-./ledger}:/data
+      # Deliberately no default: your ledger lives OUTSIDE this checkout.
+      - ${LEDGER_DIR:?set LEDGER_DIR to your private ledger directory}:/data
     ports:
       - "127.0.0.1:5000:5000"
     restart: unless-stopped

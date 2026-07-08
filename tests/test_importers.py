@@ -45,21 +45,21 @@ WISE_STATEMENT = {
     "transactions": [
         {
             "type": "CREDIT",
-            "date": "2026-08-02T14:31:00Z",
-            "amount": {"value": 315000.00, "currency": "USD"},
-            "totalFees": {"value": 1250.00, "currency": "USD"},
-            "details": {"type": "CONVERSION", "description": "Converted 250000 GBP to USD"},
+            "date": "2026-03-15T14:31:00Z",
+            "amount": {"value": 43400.00, "currency": "USD"},
+            "totalFees": {"value": 180.00, "currency": "USD"},
+            "details": {"type": "CONVERSION", "description": "Converted 40000 EUR to USD"},
             "exchangeDetails": {
-                "rate": 1.2650,
-                "fromAmount": {"value": 250000.00, "currency": "GBP"},
+                "rate": 1.0850,
+                "fromAmount": {"value": 40000.00, "currency": "EUR"},
             },
             "referenceNumber": "CONV-777",
         },
         {
             "type": "DEBIT",
-            "date": "2026-08-20T09:00:00Z",
-            "amount": {"value": -6000.00, "currency": "USD"},
-            "details": {"type": "TRANSFER", "description": "CTO invoice 2026-08"},
+            "date": "2026-03-20T09:00:00Z",
+            "amount": {"value": -2400.00, "currency": "USD"},
+            "details": {"type": "TRANSFER", "description": "Contractor invoice 2026-03"},
             "referenceNumber": "TRANSFER-888",
         },
     ]
@@ -67,8 +67,8 @@ WISE_STATEMENT = {
 
 CHASE_CSV = """\
 Details,Posting Date,Description,Amount,Type,Balance,Check or Slip #
-DEBIT,08/20/2026,WISE INC PAYMENT,-6032.50,ACH_DEBIT,308967.50,
-CREDIT,08/02/2026,"WIRE IN, EXAMPLE TRUST",315000.00,WIRE_INCOMING,315000.00,
+DEBIT,03/20/2026,WISE INC PAYMENT,-2414.75,ACH_DEBIT,45985.25,
+CREDIT,03/15/2026,"WIRE IN, EXAMPLE TRUST",43400.00,WIRE_INCOMING,48400.00,
 """
 
 
@@ -96,21 +96,21 @@ def test_wise_normalize_captures_fx_documentation():
     txns = wise.normalize_statement(WISE_STATEMENT, "Assets:Bank:Wise:USD")
     assert len(txns) == 2
     conversion = txns[0]
-    assert conversion.amount == Decimal("315000.0")
+    assert conversion.amount == Decimal("43400.0")
     assert conversion.fx is not None
-    assert conversion.fx.source_amount == Decimal("250000.0")
-    assert conversion.fx.source_currency == "GBP"
-    assert conversion.fx.rate == Decimal("1.265")
-    assert conversion.fx.fee == Decimal("1250.0")
+    assert conversion.fx.source_amount == Decimal("40000.0")
+    assert conversion.fx.source_currency == "EUR"
+    assert conversion.fx.rate == Decimal("1.085")
+    assert conversion.fx.fee == Decimal("180.0")
     assert txns[1].fx is None
-    assert txns[1].date == datetime.date(2026, 8, 20)
+    assert txns[1].date == datetime.date(2026, 3, 20)
 
 
 def test_chase_csv_parses_and_fingerprints_stably():
     once = chase_csv.parse(CHASE_CSV, "Assets:Bank:Checking")
     twice = chase_csv.parse(CHASE_CSV, "Assets:Bank:Checking")
     assert len(once) == 2
-    assert once[0].amount == Decimal("-6032.50")
+    assert once[0].amount == Decimal("-2414.75")
     assert once[1].memo == "WIRE IN, EXAMPLE TRUST"
     assert [t.external_id for t in once] == [t.external_id for t in twice]
 
@@ -126,9 +126,9 @@ def test_chase_csv_rejects_foreign_format():
 def test_render_entry_escapes_and_balances():
     txns = wise.normalize_statement(WISE_STATEMENT, "Assets:Bank:Wise:USD")
     text = render_entry(txns[0])
-    assert text.startswith("2026-08-02 ! ")
+    assert text.startswith("2026-03-15 ! ")
     assert 'import-id: "wise:CONV-777"' in text
-    assert 'fx-rate: "1.265"' in text
+    assert 'fx-rate: "1.085"' in text
     assert UNCATEGORIZED_ACCOUNT in text
 
 

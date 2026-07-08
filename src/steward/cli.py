@@ -16,6 +16,8 @@ import datetime
 import sys
 from pathlib import Path
 
+import httpx
+
 from steward.config import ConfigError, load_config, permission_warnings
 from steward.importers import chase_csv, simplefin, wise
 from steward.importers.staging import STAGING_FILENAME, collect_import_ids, write_staged
@@ -38,7 +40,20 @@ def _report(written: int, skipped: int, ledger_dir: Path) -> None:
 
 
 def cmd_claim(args) -> int:
-    access_url = simplefin.claim_access_url(args.setup_token)
+    token = args.setup_token
+    if token is None:
+        # Reading from stdin keeps the token out of shell history and ps output.
+        token = input("Paste SimpleFIN setup token: ").strip()
+    try:
+        access_url = simplefin.claim_access_url(token)
+    except httpx.HTTPStatusError as exc:
+        # Never echo the claim URL (it embeds the one-time token).
+        print(
+            f"error: SimpleFIN claim failed (HTTP {exc.response.status_code}). "
+            "Setup tokens are single-use — generate a fresh one and retry.",
+            file=sys.stderr,
+        )
+        return 1
     print("SimpleFIN access URL claimed. Store it in your config file")
     print("(~/.config/steward/config.toml, chmod 600) under [simplefin] access_url.")
     print("It is shown once and is a read-only credential — treat it like a password:")
@@ -117,7 +132,12 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     claim = sub.add_parser("claim", help="exchange a SimpleFIN setup token for an access URL")
-    claim.add_argument("setup_token")
+    claim.add_argument(
+        "setup_token",
+        nargs="?",
+        default=None,
+        help="omit to be prompted (keeps the token out of shell history)",
+    )
 
     imp = sub.add_parser("import", help="import transactions into staging")
     imp_sub = imp.add_subparsers(dest="importer", required=True)
